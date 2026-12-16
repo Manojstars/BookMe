@@ -1,6 +1,6 @@
-/* Book Me offline shell. Cache-first for app files; journal data never
+/* Read Me offline shell. Cache-first for app files; journal data never
    passes through here (it lives in localStorage + the user's Drive). */
-var CACHE = 'bookme-v0.1.0';
+var CACHE = 'bookme-v0.3.0';
 var SHELL = [
   '.', 'index.html', 'styles.css', 'core.js', 'drive.js', 'app.js',
   'manifest.webmanifest', 'privacy.html',
