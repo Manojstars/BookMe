@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Me — privacy note</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .doc{max-width:680px;margin:0 auto;padding:32px 20px 80px}
+  .doc h1{font-size:34px}
+  .doc h2{font-size:21px;margin:28px 0 8px}
+  .doc p,.doc li{color:var(--ink-2)}
+</style>
+</head>
+<body>
+<main class="doc">
+  <p class="eyebrow">Book Me</p>
+  <h1>Privacy note</h1>
+  <p>Your journal is the most private thing you own. Book Me is built so that it stays yours.</p>
+
+  <h2>Where your words live</h2>
+  <ul>
+    <li><strong>On your device.</strong> Entries and chapters are stored in your browser on this device. The app works fully offline.</li>
+    <li><strong>In your own Google Drive, only if you connect it.</strong> Book Me creates a <code>BookMe</code> folder in your Drive and syncs one data file plus readable chapter files there. It requests the narrow <code>drive.file</code> permission, which means it can only see files it created itself — never the rest of your Drive.</li>
+  </ul>
+
+  <h2>What Book Me does not do</h2>
+  <ul>
+    <li>It does not sell your journal, show ads against it, or train AI models on it.</li>
+    <li>It has no analytics or tracking scripts.</li>
+    <li>Dictation uses your browser&rsquo;s built-in speech recognition. In Chrome, speech may be processed by Google&rsquo;s speech service under Google&rsquo;s terms; Book Me itself uploads nothing.</li>
+    <li>Recorded audio stays on your device unless you set a Whisper backend endpoint yourself in Settings — then audio goes only to that endpoint, which you control.</li>
+  </ul>
+
+  <h2>Your controls</h2>
+  <ul>
+    <li>Export everything as JSON, Markdown, HTML, or PDF at any time, from Settings and My Book.</li>
+    <li>Delete all data on this device from Settings. Copies in your Drive remain under your control — delete the <code>BookMe</code> folder there to remove them.</li>
+    <li>Disconnect Drive at any time in Settings; this also revokes Book Me&rsquo;s access token.</li>
+  </ul>
+
+  <h2>Honest limits of this version</h2>
+  <p>This is v0.1. Data on the device is stored in browser storage, which anyone with unlocked access to your device and browser profile could read. Keep a device lock on. When the AI rewrite connects in the next phase, this note will be updated before it ships, naming exactly what is sent where.</p>
+
+  <p><a href="index.html">Back to Book Me</a></p>
+</main>
+</body>
+</html>

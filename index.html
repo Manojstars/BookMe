@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book Me — your journal becomes your book</title>
+<meta name="description" content="Speak or write your journal. Book Me keeps every entry privately and rewrites it, faithfully, into your living personal book.">
+<meta name="theme-color" content="#7a4a12">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Literata:opsz,wght@7..72,400;7..72,600&family=Public+Sans:wght@400;500;650&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to writing</a>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-1.8-1.5-4.2-2-7-2v15c2.8 0 5.2.5 7 2 1.8-1.5 4.2-2 7-2V3c-2.8 0-5.2.5-7 2Zm0 13.2V6.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    <span class="brand-name">Book&nbsp;Me</span>
+    <span class="brand-sub" id="bookTitleLabel"></span>
+  </div>
+  <div class="topbar-actions">
+    <span class="sync-pill" id="syncPill" role="status" aria-live="polite">
+      <span class="sync-dot" aria-hidden="true"></span><span id="syncText">On this device</span>
+    </span>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle light and dark theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13.2A8.2 8.2 0 1 1 10.8 4 6.6 6.6 0 0 0 20 13.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Main">
+  <button class="tab" data-screen="today" aria-current="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    <span>Today</span>
+  </button>
+  <button class="tab" data-screen="journal">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    <span>Journal</span>
+  </button>
+  <button class="tab" data-screen="book">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-1.8-1.5-4.2-2-7-2v15c2.8 0 5.2.5 7 2 1.8-1.5 4.2-2 7-2V3c-2.8 0-5.2.5-7 2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    <span>My Book</span>
+  </button>
+  <button class="tab" data-screen="settings">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <span>Settings</span>
+  </button>
+</nav>
+
+<main id="main">
+  <!-- TODAY -->
+  <section class="screen" id="screen-today" aria-labelledby="todayHeading">
+    <div class="hero">
+      <p class="eyebrow" id="todayDate"></p>
+      <h1 id="todayHeading">Tell today, <span id="heroName">author</span>.</h1>
+      <p class="streak-line"><strong id="streakCount">0</strong> <span id="streakLabel">day streak</span>
+        <span class="dot-sep" aria-hidden="true">·</span> <span id="entryCountLabel">0 entries</span></p>
+    </div>
+
+    <div class="card prompt-card">
+      <p class="card-label">Your biographer asks</p>
+      <p class="prompt-text" id="dailyPrompt"></p>
+      <button class="text-btn" id="newPromptBtn" type="button">Another question</button>
+    </div>
+
+    <div class="card compose">
+      <label class="card-label" for="entryText">Your entry</label>
+      <textarea id="entryText" rows="7" placeholder="Speak, or type here. Say it the way it happened — Book Me keeps your words and shapes the chapter later."></textarea>
+      <p class="interim" id="interimText" aria-live="polite"></p>
+
+      <div class="voice-row">
+        <button class="voice-btn" id="dictateBtn" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span id="dictateLabel">Speak</span>
+        </button>
+        <label class="sr-only" for="speechLang">Speech language</label>
+        <select id="speechLang" class="select">
+          <option value="en-IN">English</option>
+          <option value="hi-IN">Hindi</option>
+          <option value="ta-IN">Tamil</option>
+        </select>
+        <button class="ghost-btn" id="recordBtn" type="button" aria-pressed="false">Record audio</button>
+      </div>
+      <p class="helper" id="speechHelper">Free on-device dictation in your browser. Nothing is uploaded.</p>
+      <div class="audio-box" id="audioBox" hidden>
+        <audio id="audioPlayer" controls></audio>
+        <div class="audio-actions">
+          <a class="text-btn" id="audioDownload" href="#" download="bookme-entry.webm">Download audio</a>
+          <button class="text-btn" id="whisperBtn" type="button" hidden>Transcribe with Whisper backend</button>
+        </div>
+      </div>
+
+      <div class="meta-row">
+        <div>
+          <label class="card-label" for="entryMood">Mood</label>
+          <select id="entryMood" class="select">
+            <option value="">—</option><option>Calm</option><option>Joyful</option>
+            <option>Grateful</option><option>Tired</option><option>Heavy</option><option>Hopeful</option>
+          </select>
+        </div>
+        <div class="grow">
+          <label class="card-label" for="entryTags">Tags, comma separated</label>
+          <input id="entryTags" class="input" type="text" placeholder="family, work, travel" autocomplete="off">
+        </div>
+      </div>
+
+      <button class="primary-btn" id="saveEntryBtn" type="button">Save entry</button>
+      <p class="form-error" id="composeError" role="alert" hidden></p>
+    </div>
+  </section>
+
+  <!-- JOURNAL -->
+  <section class="screen" id="screen-journal" aria-labelledby="journalHeading" hidden>
+    <div class="screen-head">
+      <h1 id="journalHeading">Journal</h1>
+      <p class="helper">Your original words, kept exactly. Chapters are built from these — never the other way round.</p>
+    </div>
+    <div class="search-row">
+      <label class="sr-only" for="searchInput">Search entries</label>
+      <input id="searchInput" class="input" type="search" placeholder="Search entries, tags, moods">
+    </div>
+    <div id="entriesList" class="entries"></div>
+    <div class="empty" id="journalEmpty" hidden>
+      <h2>No entries yet</h2>
+      <p>Speak or write your first entry on the Today screen. It takes one minute.</p>
+      <button class="primary-btn" data-goto="today" type="button">Write today&rsquo;s entry</button>
+      <button class="ghost-btn" id="loadSamplesBtn" type="button">Load sample entries</button>
+    </div>
+  </section>
+
+  <!-- BOOK -->
+  <section class="screen" id="screen-book" aria-labelledby="bookHeading" hidden>
+    <div class="screen-head">
+      <h1 id="bookHeading">My Book</h1>
+      <p class="helper" id="bookMeta"></p>
+    </div>
+
+    <div class="card">
+      <p class="card-label">Make a chapter</p>
+      <label class="field-label" for="chapterStyle">Book style</label>
+      <select id="chapterStyle" class="select wide"></select>
+      <p class="helper" id="styleBlurb"></p>
+      <label class="field-label" for="chapterRange">From entries</label>
+      <select id="chapterRange" class="select wide">
+        <option value="7">Last 7 days</option>
+        <option value="30">Last 30 days</option>
+        <option value="all">All entries</option>
+      </select>
+      <button class="primary-btn" id="generateBtn" type="button">Generate chapter</button>
+      <p class="form-error" id="bookError" role="alert" hidden></p>
+    </div>
+
+    <div class="card draft" id="draftCard" hidden>
+      <div class="draft-head">
+        <p class="card-label">Draft chapter</p>
+        <span class="badge">Preview rewrite — AI rewrite connects next</span>
+      </div>
+      <p class="helper">This preview only tidies and structures your own words. It invents nothing. Compare both sides, edit, then approve.</p>
+      <div class="compare">
+        <div class="compare-col">
+          <h3>Your original entries</h3>
+          <div id="draftOriginal" class="original-box"></div>
+        </div>
+        <div class="compare-col">
+          <label class="field-label" for="draftTitle">Chapter title</label>
+          <input id="draftTitle" class="input" type="text">
+          <label class="field-label" for="draftBody">Chapter text</label>
+          <textarea id="draftBody" rows="14" class="chapter-text"></textarea>
+        </div>
+      </div>
+      <div class="row-actions">
+        <button class="primary-btn" id="approveBtn" type="button">Approve into my book</button>
+        <button class="ghost-btn" id="discardDraftBtn" type="button">Discard draft</button>
+      </div>
+    </div>
+
+    <h2 class="section-title">Chapters in your book</h2>
+    <div id="chaptersList" class="chapters"></div>
+    <div class="empty" id="bookEmpty" hidden>
+      <h2>Your book is waiting for its first chapter</h2>
+      <p>Write a few entries, then generate a chapter above. You approve every chapter before it enters the book.</p>
+    </div>
+
+    <div class="card">
+      <p class="card-label">Take your book with you</p>
+      <div class="row-actions wrap">
+        <button class="ghost-btn" id="exportPdfBtn" type="button">Print / save as PDF</button>
+        <button class="ghost-btn" id="exportMdBtn" type="button">Download Markdown</button>
+        <button class="ghost-btn" id="exportHtmlBtn" type="button">Download HTML book</button>
+      </div>
+      <p class="helper">EPUB export arrives in the next phase. Your data export lives in Settings.</p>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="screen" id="screen-settings" aria-labelledby="settingsHeading" hidden>
+    <div class="screen-head"><h1 id="settingsHeading">Settings</h1></div>
+
+    <div class="card">
+      <p class="card-label">You and your book</p>
+      <label class="field-label" for="setName">Your name</label>
+      <input id="setName" class="input" type="text" autocomplete="name">
+      <label class="field-label" for="setBookTitle">Book title</label>
+      <input id="setBookTitle" class="input" type="text">
+      <label class="field-label" for="setLang">Journal language</label>
+      <select id="setLang" class="select wide">
+        <option value="en-IN">English (India)</option>
+        <option value="hi-IN">Hindi</option>
+        <option value="ta-IN">Tamil</option>
+      </select>
+      <label class="field-label" for="setStyle">Default book style</label>
+      <select id="setStyle" class="select wide"></select>
+      <button class="primary-btn" id="saveProfileBtn" type="button">Save</button>
+    </div>
+
+    <div class="card">
+      <p class="card-label">Google Drive storage</p>
+      <p class="helper">Your book syncs to a <strong>BookMe</strong> folder in your own Google Drive:
+        one <code>bookme-data.json</code> plus a readable Markdown file per chapter.
+        Book Me can only see files it creates. Everything also stays on this device, so the app works offline.</p>
+      <label class="field-label" for="driveClientId">Google OAuth client ID</label>
+      <input id="driveClientId" class="input" type="text" placeholder="1234567890-abc.apps.googleusercontent.com" autocomplete="off" spellcheck="false">
+      <p class="helper">One-time setup by the app owner — steps are in the project README. Never paste a client secret anywhere.</p>
+      <div class="row-actions wrap">
+        <button class="primary-btn" id="connectDriveBtn" type="button">Connect Google Drive</button>
+        <button class="ghost-btn" id="syncNowBtn" type="button" hidden>Sync now</button>
+        <button class="ghost-btn" id="disconnectDriveBtn" type="button" hidden>Disconnect</button>
+      </div>
+      <p class="helper" id="driveStatus" role="status" aria-live="polite">Not connected. Entries are stored on this device only.</p>
+    </div>
+
+    <div class="card">
+      <p class="card-label">Speech to text</p>
+      <p class="helper">Dictation uses your browser&rsquo;s free speech recognition (English, Hindi, Tamil).
+        For recorded audio, you can point Book Me at a free Whisper backend you control —
+        for example faster-whisper on your own server. Leave empty to keep everything on-device.</p>
+      <label class="field-label" for="whisperEndpoint">Whisper backend endpoint (optional)</label>
+      <input id="whisperEndpoint" class="input" type="url" placeholder="https://your-server.example/transcribe" autocomplete="off" spellcheck="false">
+      <button class="ghost-btn" id="saveWhisperBtn" type="button">Save endpoint</button>
+    </div>
+
+    <div class="card">
+      <p class="card-label">Your data</p>
+      <p class="helper">Entries live on this device, and in your connected Drive if you connect it.
+        Book Me never sells your journal and never trains models on it. <a href="privacy.html">Read the privacy note</a>.</p>
+      <div class="row-actions wrap">
+        <button class="ghost-btn" id="exportDataBtn" type="button">Export data (JSON)</button>
+        <label class="ghost-btn file-label" for="importDataInput">Import data</label>
+        <input id="importDataInput" type="file" accept="application/json" class="sr-only">
+        <button class="ghost-btn" id="clearSamplesBtn" type="button">Remove sample entries</button>
+      </div>
+      <button class="danger-btn" id="deleteAllBtn" type="button">Delete all my data on this device</button>
+      <p class="helper quiet">A premium plan is planned later. Everything here is free while Book Me grows.</p>
+    </div>
+  </section>
+</main>
+
+<!-- Reader overlay -->
+<div class="overlay" id="readerOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+  <div class="reader">
+    <button class="icon-btn reader-close" id="readerClose" type="button" aria-label="Close reader">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <p class="eyebrow" id="readerBook"></p>
+    <h2 id="readerTitle"></h2>
+    <p class="reader-sub" id="readerSub"></p>
+    <div class="reader-body" id="readerBody"></div>
+  </div>
+</div>
+
+<!-- Onboarding -->
+<div class="overlay" id="onboardOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="onboardTitle">
+  <div class="reader onboard">
+    <p class="eyebrow">Book Me</p>
+    <h2 id="onboardTitle">Your life, kept as a book.</h2>
+    <p class="helper">Speak or write a little each day. Book Me keeps your exact words,
+      then shapes them into chapters of your personal book — in the style you choose.
+      Private by default: your journal stays on this device and your own Drive.</p>
+    <label class="field-label" for="obName">What shall the book call you?</label>
+    <input id="obName" class="input" type="text" autocomplete="name" placeholder="Your name">
+    <label class="field-label" for="obTitle">Title of your book</label>
+    <input id="obTitle" class="input" type="text" placeholder="The Story of My Days">
+    <label class="field-label" for="obLang">Journal language</label>
+    <select id="obLang" class="select wide">
+      <option value="en-IN">English (India)</option>
+      <option value="hi-IN">Hindi</option>
+      <option value="ta-IN">Tamil</option>
+    </select>
+    <label class="field-label" for="obStyle">Book style</label>
+    <select id="obStyle" class="select wide"></select>
+    <button class="primary-btn" id="obStartBtn" type="button">Start my book</button>
+    <button class="text-btn" id="obSamplesBtn" type="button">Explore with sample entries first</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span id="toastText"></span>
+  <button class="text-btn" id="toastAction" type="button" hidden>Undo</button>
+</div>
+
+<div id="printArea" aria-hidden="true"></div>
+
+<script src="core.js"></script>
+<script src="drive.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
